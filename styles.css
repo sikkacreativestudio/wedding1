@@ -338,3 +338,49 @@ img { display: block; max-width: 100%; }
 .lavender::before { left: 0; }
 .lavender::after { right: 0; transform: scaleX(-1); }
 @media (max-width: 760px) { .lavender::before, .lavender::after { width: 34vw; height: 240px; opacity: .6; } }
+
+/* Studio credit */
+.studio-credit { padding: 44px 20px 52px; text-align: center; background: #270c2c; color: #fff; }
+.studio-credit p { margin: 0 0 10px; }
+.studio-credit .thanks { font: italic 1.6rem var(--serif); }
+.studio-credit img { display: block; width: min(260px, 70%); height: auto; margin: 22px auto 0; }
+.studio-credit .crafted img { display: inline-block; width: 160px; margin: 0 0 0 6px; vertical-align: middle; }
+
+/* One footer box */
+.site-footer { background: #270c2c; color: #fff; }
+.site-footer > p, .site-footer a, .site-footer small, .site-footer .brand { color: #f2e4f2; }
+.site-footer .studio-credit { width: 100%; grid-column: 1 / -1; background: none; padding: 26px 0 0; margin-top: 22px; border-top: 1px solid rgba(255,255,255,.18); }
+.studio-credit .thanks { font-size: 1.35rem; }
+.studio-credit .crafted { font-size: .85rem; }
+.studio-credit .crafted img { width: 100px; }
+
+/* Fonts matching the envelope letter */
+:root { --sans: var(--serif); }
+body, button, input, select, textarea { font-family: var(--serif); }
+body { font-weight: 500; }
+h1, h1 em, h2, h2 em, h3, .studio-credit .thanks { font-family: var(--script); font-style: normal; font-weight: 400; letter-spacing: normal; line-height: 1.2; }
+.event-card h3 { font-size: 2.8rem; }
+.studio-credit .thanks { font-size: 2rem; }
+.studio-credit .crafted { font-size: 1.05rem; }
+.event-card .event-description { font-size: 1.2rem; }
+
+/* Blooming lavender */
+.site-footer .studio-credit { border-top: 0; }
+.lavender::before, .lavender::after { content: none; }
+.lavender .side { position: absolute; bottom: 0; width: min(28vw, 320px); height: min(100%, 540px); }
+.lavender .left { left: 0; }
+.lavender .right { right: 0; transform: scaleX(-1); }
+.lavender svg { width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%; transition: transform .8s ease-out; }
+.lavender .grow { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.lavender .floret { transform: scale(0); transform-box: fill-box; transform-origin: center; }
+.lavender .pollen { fill: #c99be0; opacity: 0; }
+.lavender.bloom .grow { animation: stem-grow 1.6s ease-out forwards; }
+.lavender.bloom .floret { animation: floret-open .7s cubic-bezier(.3,1.6,.4,1) forwards; }
+.lavender.bloom .sway { animation: stem-sway ease-in-out infinite alternate; }
+.lavender.bloom .pollen { animation: pollen-rise 6s linear infinite; }
+@keyframes stem-grow { to { stroke-dashoffset: 0; } }
+@keyframes floret-open { to { transform: scale(1); } }
+@keyframes stem-sway { from { transform: rotate(-3.5deg); } to { transform: rotate(4.5deg); } }
+@keyframes pollen-rise { 20% { opacity: .9; } 100% { opacity: 0; transform: translate(30px, -220px); } }
+@media (max-width: 760px) { .lavender .side { width: 34vw; height: 240px; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .lavender .grow { stroke-dashoffset: 0; animation: none !important; } .lavender .floret { transform: none; animation: none !important; } .lavender .sway, .lavender .pollen { animation: none !important; } }
